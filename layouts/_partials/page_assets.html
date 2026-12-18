@@ -1,0 +1,8 @@
+{{- /* Loads optional per-page assets. Add new components (e.g. a graph) here
+       with their own front matter flag; nothing loads by default. */ -}}
+{{- if or .Params.interactive site.Params.interactive -}}
+  {{- $css := resources.Get "css/interactive.css" | resources.Minify | resources.Fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+  {{- $js := resources.Get "js/onix-interactive.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+{{- end -}}

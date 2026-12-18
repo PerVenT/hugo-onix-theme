@@ -1,0 +1,100 @@
+/* Loaded only on pages with "interactive: true". Works without JS. */
+details {
+  border-left: 0.3em solid var(--light-color);
+  background: var(--darkest-color);
+  margin: 0.4em 0;
+}
+
+details > summary {
+  cursor: pointer;
+  padding: 0.4em 0.8em;
+  list-style: none;
+  color: var(--lightest-color);
+  transition: background 0.2s, color 0.2s;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 1.2em;
+  color: var(--primary-color);
+  transition: transform 0.15s;
+}
+
+details > summary:hover,
+details > summary:focus-visible {
+  background: color-mix(in srgb, var(--light-color) 12%, transparent);
+  color: var(--primary-color);
+  outline: none;
+}
+
+details[open] {
+  border-left-color: var(--primary-color);
+}
+
+details[open] > summary {
+  border-bottom: 1px dashed color-mix(in srgb, var(--light-color) 40%, transparent);
+}
+
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+details > :not(summary) {
+  padding-left: 0.8em;
+  padding-right: 0.8em;
+}
+
+.onix-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--dark-color);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.onix-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  margin: 0.6em 0;
+}
+
+.onix-controls button {
+  font: inherit;
+  font-size: 0.8em;
+  padding: 0.1em 0.8em;
+  color: var(--light-color);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--light-color) 50%, transparent);
+  border-radius: 1em;
+  cursor: pointer;
+}
+
+.onix-controls button:hover {
+  color: var(--lightest-color);
+  border-color: var(--lightest-color);
+}
+
+.onix-controls button[aria-pressed="true"],
+.onix-controls button[aria-sort] {
+  color: var(--level-text);
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.onix-controls button[aria-sort="ascending"]::after {
+  content: " \2191";
+}
+
+.onix-controls button[aria-sort="descending"]::after {
+  content: " \2193";
+}
