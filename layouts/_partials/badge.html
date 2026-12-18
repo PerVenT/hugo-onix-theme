@@ -1,0 +1,5 @@
+{{- /* Usage: partial "badge.html" (dict "level" "fatal" "text" "CRITICAL")
+       Levels: debug, info, warn, error, fatal. Unknown level -> debug. */ -}}
+{{- $level := lower (string .level) -}}
+{{- if not (in (slice "debug" "info" "warn" "error" "fatal") $level) }}{{ $level = "debug" }}{{ end -}}
+<span class="badge badge--{{ $level }}">{{ .text | default (upper $level) }}</span>

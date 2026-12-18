@@ -1,0 +1,26 @@
+/* Five design levels: debug, info, warn, error, fatal.
+   Colors come from the scheme (--level-*). */
+.badge {
+  display: inline-block;
+  padding: 0 0.6em;
+  border-radius: 1em;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--level-debug);
+  color: var(--level-text);
+}
+
+.badge--debug { background: var(--level-debug); color: var(--level-text); }
+.badge--info  { background: var(--level-info);  color: var(--level-text); }
+.badge--warn  { background: var(--level-warn);  color: var(--level-text); }
+.badge--error { background: var(--level-error); color: var(--level-text); }
+.badge--fatal { background: var(--level-fatal); color: var(--level-text); }
+
+/* Text and border color only, for other elements. */
+.level--debug { color: var(--level-debug); border-color: var(--level-debug); }
+.level--info  { color: var(--level-info);  border-color: var(--level-info); }
+.level--warn  { color: var(--level-warn);  border-color: var(--level-warn); }
+.level--error { color: var(--level-error); border-color: var(--level-error); }
+.level--fatal { color: var(--level-fatal); border-color: var(--level-fatal); }
