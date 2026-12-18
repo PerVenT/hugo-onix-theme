@@ -1,0 +1,1 @@
+{{ range slice "debug" "info" "warn" "error" "fatal" }}{{ partial "badge.html" (dict "level" . "text" .) }} {{ end }}

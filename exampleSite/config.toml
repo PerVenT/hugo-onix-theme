@@ -27,8 +27,8 @@ theme = "hugo-onix-theme"
   author = "John Doe"
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
   menu_item_separator = " - "
-  # Choose a color scheme: "monokai-pro-ristretto" (default) or "gruvbox-dark-soft".
-  colorScheme = "monokai-pro-ristretto"
+  # Choose a color scheme: "gruvbox-dark-soft" (default) or "monokai-pro-ristretto".
+  colorScheme = "gruvbox-dark-soft"
   [[params.social]]
     icon = "brand-github"
     name = "Github"
@@ -41,3 +41,6 @@ theme = "hugo-onix-theme"
     icon = "brand-mastodon"
     name = "Twitter"
     url = "https://twitter.com/gohugoio"
+
+[markup.goldmark.renderer]
+  unsafe = true
