@@ -8,7 +8,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="{{ .Site.Params.author | default "John Doe" }}" />
     <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Description }}{{ end }}" />
-    {{ $style := resources.Get "css/main.scss" | resources.ExecuteAsTemplate "css/main.scss" . | css.Sass | resources.Minify | resources.Fingerprint -}}
+    {{ $scheme := .Site.Params.colorScheme | default "gruvbox-dark-soft" -}}
+    {{ $parts := slice (resources.Get (printf "css/schemes/%s.css" $scheme)) (resources.Get "css/base.css") -}}
+    {{ range slice "app" "error_404" "icon" "pagination" "post" "posts_list" "tag" "tags_list" -}}
+      {{ $parts = $parts | append (resources.Get (printf "css/components/%s.css" .)) -}}
+    {{ end -}}
+    {{ with resources.Get "css/_extra.css" }}{{ $parts = $parts | append . }}{{ end -}}
+    {{ $style := $parts | resources.Concat "css/main.css" | resources.Minify | resources.Fingerprint -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
     {{ with .OutputFormats.Get "rss" -}}
     {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}

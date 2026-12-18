@@ -1,0 +1,15 @@
+:root {
+  --darkest-color: #211b1b;
+  --dark-color: #2c2525;
+  --light-color: #c3b7b8;
+  --lightest-color: #fff1f3;
+  --primary-color: #f38d70;
+
+  /* Five design levels (OpenTelemetry severities without TRACE). */
+  --level-fatal: #a8a9eb;
+  --level-error: #fd6883;
+  --level-warn: #f9cc6c;
+  --level-info: #85dacc;
+  --level-debug: #72696a;
+  --level-text: #211b1b;
+}

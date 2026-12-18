@@ -1,0 +1,59 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: var(--dark-color);
+  color: var(--light-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--lightest-color);
+}
+
+a {
+  color: var(--primary-color);
+  transition: color 0.35s;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--lightest-color);
+}
+
+/* Browsers use a smaller default font-size for monospaced code (about 80%),
+   which looks bad for inline code in normal text (x-height differs). */
+code {
+  font-family: monospace, monospace;
+  font-size: 1em;
+  color: color-mix(in srgb, var(--light-color) 80%, transparent);
+  text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+pre {
+  font-size: 1rem;
+  line-height: 1.2em;
+  margin: 0;
+  overflow: auto;
+}
+
+/* A larger block of monospaced text looks heavier, so use a smaller size. */
+pre code {
+  font-size: .8em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--light-color) 25%, transparent);
+}
+::-moz-selection {
+  background: color-mix(in srgb, var(--light-color) 25%, transparent);
+}

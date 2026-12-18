@@ -1,0 +1,42 @@
+.post-title {
+  color: var(--lightest-color);
+}
+
+.post-meta > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2em;
+  font-size: 0.8em;
+}
+
+.post-meta > div > .icon {
+  margin-right: 0.4em;
+}
+
+.post-content > pre,
+.post-content .highlight {
+  margin: 1em 0;
+}
+
+.post-content > pre,
+.post-content .highlight > pre,
+.post-content .highlight > div {
+  border-left: 0.4em solid color-mix(in srgb, var(--primary-color) 80%, transparent);
+  padding: 1em 1em;
+}
+
+.post-content blockquote {
+  border-left: 0.4em solid color-mix(in srgb, var(--primary-color) 80%, transparent);
+  margin: 1em 0em;
+  padding: .5em 1em;
+  background: var(--darkest-color);
+}
+
+.post-content blockquote p {
+  margin: .5em 0;
+}
+
+.post-content img {
+  max-width: 100%;
+}
